@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Bharat — AI-Powered Civic Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#050a14;
+  --navy-900:#080f1f;
+  --navy-800:#0d1830;
+  --navy-700:#132244;
+  --saffron:#ff7b1c;
+  --saffron-glow:#ffb066;
+  --teal:#22e0c0;
+  --indigo:#5b6cff;
+  --green:#1fae6e;
+  --white-90:#eef2f9;
+  --grey-400:#8996b3;
+  --border:rgba(148,168,214,0.16);
+  --font-display:'Sora',sans-serif;
+  --font-mono:'Space Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:#ffffff;
+  color:#0b1220;
+  font-family:var(--font-display);
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* remove dark atmospheric overlays for light background */
+body::before{display:none}
+body::after{display:none}
+
+.wrap{position:relative;z-index:1;}
+
+/* ---------- NAV ---------- */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 6vw;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(6px);
+  position:sticky;top:0;z-index:50;
+  background:rgba(5,10,20,0.72);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:0.5px;}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--saffron),var(--green));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:0.8rem;color:#0a0a0a;font-weight:700;
+  box-shadow:0 0 22px rgba(255,123,28,0.45);
+}
+.brand span.tri{color:var(--saffron);}
+.brand span.har{color:var(--white-90);}
+.brand span.at{color:var(--green);}
+nav ul{display:flex;gap:34px;list-style:none;}
+nav ul a{color:var(--grey-400);text-decoration:none;font-size:0.92rem;font-weight:500;transition:color .2s;}
+nav ul a:hover{color:var(--teal);}
+.nav-actions{display:flex;gap:12px;}
+.btn{
+  border:none;cursor:pointer;font-family:var(--font-display);font-weight:600;font-size:0.9rem;
+  padding:10px 20px;border-radius:8px;transition:transform .15s, box-shadow .2s;
+}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--white-90);}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+.btn-primary{background:linear-gradient(135deg,var(--saffron),#ff9d4d);color:#150900;box-shadow:0 6px 24px rgba(255,123,28,0.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,123,28,0.5);}
+
+/* ---------- HERO ---------- */
+header.hero{
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;
+  padding:80px 6vw 60px;align-items:center;
+}
+.tag{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(34,224,192,0.4);
+  color:var(--teal);background:rgba(34,224,192,0.08);
+  font-family:var(--font-mono);font-size:0.72rem;letter-spacing:1.5px;
+  padding:6px 14px;border-radius:100px;text-transform:uppercase;margin-bottom:22px;
+}
+.tag .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);}
+h1.title{
+  font-size:clamp(2.4rem,5vw,3.6rem);
+  line-height:1.05;font-weight:800;letter-spacing:-1px;margin-bottom:20px;
+}
+h1.title .grad{
+  background:linear-gradient(100deg,var(--saffron) 10%,var(--saffron-glow) 35%,var(--teal) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{color:var(--grey-400);font-size:1.08rem;max-width:520px;margin-bottom:32px;line-height:1.6;}
+.hero-ctas{display:flex;gap:14px;margin-bottom:40px;}
+.stat-row{display:flex;gap:36px;}
+.stat b{display:block;font-size:1.5rem;font-weight:800;color:var(--white-90);}
+.stat span{font-size:0.78rem;color:var(--grey-400);}
+
+/* Chat companion mockup */
+.companion-card{
+  background:linear-gradient(160deg,var(--navy-800),var(--navy-900));
+  border:1px solid var(--border);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.02) inset;
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.companion-head{
+  display:flex;align-items:center;gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,0.02);
+}
+.pulse{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,174,110,0.6)}70%{box-shadow:0 0 0 8px rgba(31,174,110,0)}100%{box-shadow:0 0 0 0 rgba(31,174,110,0)}}
+.companion-head b{font-size:0.9rem;}
+.companion-head small{color:var(--grey-400);font-size:0.72rem;margin-left:auto;font-family:var(--font-mono);}
+.chat-body{padding:20px;display:flex;flex-direction:column;gap:14px;min-height:280px;}
+.bubble{max-width:82%;padding:12px 15px;border-radius:14px;font-size:0.88rem;line-height:1.5;}
+.bubble.bot{background:rgba(91,108,255,0.14);border:1px solid rgba(91,108,255,0.3);border-bottom-left-radius:4px;align-self:flex-start;}
+.bubble.user{background:rgba(255,123,28,0.16);border:1px solid rgba(255,123,28,0.35);border-bottom-right-radius:4px;align-self:flex-end;color:#ffe3c9;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.chip{
+  font-size:0.72rem;padding:6px 12px;border-radius:100px;border:1px solid var(--border);
+  color:var(--grey-400);font-family:var(--font-mono);cursor:pointer;background:rgba(255,255,255,0.02);
+}
+.chip:hover{border-color:var(--teal);color:var(--teal);}
+.chat-input{
+  display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--border);
+  background:rgba(255,255,255,0.015);
+}
+.chat-input input{
+  flex:1;background:var(--navy-950);border:1px solid var(--border);color:var(--white-90);
+  padding:11px 14px;border-radius:10px;font-family:var(--font-display);font-size:0.85rem;outline:none;
+}
+.chat-input input:focus{border-color:var(--teal);}
+.send-btn{
+  width:40px;height:40px;border-radius:10px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--teal),var(--indigo));color:#04150f;font-weight:800;
+}
+
+/* ---------- SERVICES ---------- */
+section.services{padding:40px 6vw 90px;}
+.section-head{margin-bottom:40px;max-width:600px;}
+.section-head .tag{margin-bottom:14px;}
+.section-head h2{font-size:2rem;font-weight:800;margin-bottom:12px;}
+.section-head p{color:var(--grey-400);}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.card{
+  background:var(--navy-800);border:1px solid var(--border);border-radius:16px;padding:26px 22px;
+  transition:transform .2s, border-color .2s;position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(34,224,192,0.4);}
+.card::before{
+  content:"";position:absolute;top:-40%;right:-40%;width:100%;height:100%;
+  background:radial-gradient(circle, rgba(34,224,192,0.15), transparent 70%);
+  opacity:0;transition:opacity .3s;
+}
+.card:hover::before{opacity:1;}
+.icon-box{
+  width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:18px;
+}
+.card h3{font-size:1.05rem;margin-bottom:8px;font-weight:700;}
+.card p{color:var(--grey-400);font-size:0.85rem;line-height:1.55;margin-bottom:14px;}
+.card a{color:var(--teal);font-size:0.8rem;font-weight:600;text-decoration:none;}
+.ib-1{background:rgba(255,123,28,0.15);color:var(--saffron);}
+.ib-2{background:rgba(34,224,192,0.15);color:var(--teal);}
+.ib-3{background:rgba(91,108,255,0.15);color:var(--indigo);}
+.ib-4{background:rgba(31,174,110,0.15);color:var(--green);}
+
+/* ---------- HOW / STEPS ---------- */
+section.flow{padding:40px 6vw 100px;border-top:1px solid var(--border);}
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:50px;}
+.flow-grid::before{
+  content:"";position:absolute;top:26px;left:5%;right:5%;height:1px;
+  background:repeating-linear-gradient(90deg,var(--border) 0 8px, transparent 8px 16px);
+}
+.step{text-align:center;padding:0 18px;position:relative;}
+.step-num{
+  width:52px;height:52px;border-radius:50%;margin:0 auto 18px;
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;
+  background:var(--navy-900);border:1px solid var(--teal);color:var(--teal);position:relative;z-index:2;
+}
+.step h4{font-size:0.98rem;margin-bottom:8px;}
+.step p{color:var(--grey-400);font-size:0.82rem;line-height:1.5;}
+
+/* ---------- IMPACT STRIP ---------- */
+section.impact{
+  padding:60px 6vw;margin:0 6vw 100px;border-radius:24px;
+  background:linear-gradient(120deg,rgba(255,123,28,0.12),rgba(31,174,110,0.1));
+  border:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;
+}
+section.impact div b{display:block;font-size:2rem;font-weight:800;background:linear-gradient(100deg,var(--saffron),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent;}
+section.impact div span{color:var(--grey-400);font-size:0.82rem;}
+
+footer{
+  padding:50px 6vw 30px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:30px;
+}
+footer .brand{margin-bottom:12px;}
+footer p{color:var(--grey-400);font-size:0.85rem;max-width:320px;line-height:1.6;}
+.foot-links{display:flex;gap:50px;}
+.foot-links div h5{font-size:0.8rem;margin-bottom:14px;color:var(--white-90);}
+.foot-links div a{display:block;color:var(--grey-400);font-size:0.83rem;text-decoration:none;margin-bottom:10px;}
+.foot-links div a:hover{color:var(--teal);}
+.bottom-bar{
+  text-align:center;padding:20px 6vw;color:var(--grey-400);font-size:0.75rem;
+  font-family:var(--font-mono);border-top:1px solid var(--border);
+}
+
+@media(max-width:980px){
+  header.hero{grid-template-columns:1fr;}
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .flow-grid{grid-template-columns:1fr;gap:30px;}
+  .flow-grid::before{display:none;}
+  section.impact{grid-template-columns:repeat(2,1fr);}
+  nav ul{display:none;}
+}
+
+/* --- MODALS & DYNAMIC FEATURES --- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 18, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-content {
+  background: linear-gradient(160deg, var(--navy-800), var(--navy-900));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  width: 95%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,255,255,0.05) inset;
+  transform: scale(0.92);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 0;
+}
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+}
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.02);
+}
+.modal-header h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: linear-gradient(100deg, var(--saffron), var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.modal-close {
+  font-size: 1.8rem;
+  color: var(--grey-400);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.modal-close:hover {
+  color: var(--teal);
+}
+.modal-body {
+  padding: 24px;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  margin-bottom: 8px;
+  color: var(--white-90);
+  font-weight: 500;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%;
+  background: var(--navy-950);
+  border: 1px solid var(--border);
+  color: var(--white-90);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--teal);
+}
+.upload-area {
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--grey-400);
+  font-size: 0.85rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.upload-area:hover {
+  border-color: var(--teal);
+  background: rgba(34,224,192,0.02);
+}
+.upload-icon {
+  display: block;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+/* Services items in modal */
+.service-item-detail {
+  background: rgba(255,255,255,0.015);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+.service-item-detail:hover {
+  border-color: var(--indigo);
+}
+.service-item-detail h4 {
+  font-size: 1.1rem;
+  color: var(--saffron-glow);
+  margin-bottom: 6px;
+}
+.service-item-detail p {
+  font-size: 0.85rem;
+  color: var(--grey-400);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.service-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 0.78rem;
+  color: var(--teal);
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+}
+.doc-badge {
+  background: rgba(91,108,255,0.12);
+  border: 1px solid rgba(91,108,255,0.3);
+  color: #cdd3ff;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  margin: 2px;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+  margin-top: 15px;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  bottom: 5px;
+  width: 2px;
+  background: var(--border);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+.timeline-item.active {
+  opacity: 1;
+}
+.timeline-dot {
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--navy-900);
+  border: 2px solid var(--grey-400);
+  transition: background 0.3s, border-color 0.3s;
+}
+.timeline-item.active .timeline-dot {
+  background: var(--teal);
+  border-color: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+}
+.timeline-content h5 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.timeline-content p {
+  font-size: 0.8rem;
+  color: var(--grey-400);
+}
+
+/* Recent Activity Panel */
+.activity-section {
+  padding: 40px 6vw;
+  margin: 0 6vw 40px;
+  background: rgba(13,24,48,0.3);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+.activity-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+.activity-card {
+  background: var(--navy-800);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.2s;
+}
+.activity-card:hover {
+  border-color: var(--teal);
+}
+.activity-info h4 {
+  font-size: 0.98rem;
+  margin-bottom: 4px;
+}
+.activity-info p {
+  font-size: 0.8rem;
+  color: var(--grey-400);
+}
+.activity-status {
+  text-align: right;
+}
+.status-badge {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  display: inline-block;
+  margin-bottom: 5px;
+}
+.status-badge.submitted {
+  background: rgba(255,123,28,0.15);
+  color: var(--saffron);
+  border: 1px solid rgba(255,123,28,0.3);
+}
+.status-badge.processing {
+  background: rgba(91,108,255,0.15);
+  color: var(--indigo);
+  border: 1px solid rgba(91,108,255,0.3);
+}
+.status-badge.resolved {
+  background: rgba(31,174,110,0.15);
+  color: var(--green);
+  border: 1px solid rgba(31,174,110,0.3);
+}
+
+.tracking-id-badge {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  color: var(--teal);
+  background: rgba(34,224,192,0.1);
+  border: 1px dashed var(--teal);
+  padding: 10px;
+  border-radius: 8px;
+  display: inline-block;
+  margin: 10px 0;
+  letter-spacing: 2px;
+}
+.tracking-search {
+  display: flex;
+  gap: 10px;
+}
+.tracking-search input {
+  flex: 1;
+}
+.language-selector select {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  color: var(--white-90);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: var(--font-display);
+  cursor: pointer;
+  outline: none;
+}
+.language-selector select:focus {
+  border-color: var(--teal);
+}
+.loading-spinner {
+  text-align: center;
+  padding: 30px;
+  color: var(--grey-400);
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">
+    <div class="brand-mark">SB</div>
+    <div><span class="tri">SMART</span> <span class="har">BHA</span><span class="at">RAT</span></div>
+  </div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#companion">AI Companion</a></li>
+    <li><a href="#activity">My Activity</a></li>
+    <li><a href="#flow">How it works</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="language-selector" style="display:flex; align-items:center; margin-right:10px;">
+      <select id="languageSelect" onchange="changeLanguage()">
+        <option value="en">English (EN)</option>
+        <option value="hi">हिन्दी (HI)</option>
+        <option value="gu">ગુજરાતી (GU)</option>
+        <option value="ta">தமிழ் (TA)</option>
+      </select>
+    </div>
+    <button class="btn btn-ghost" onclick="openModal('trackingModal')">🔍 Track Status</button>
+    <button class="btn btn-primary" onclick="openModal('complaintModal')">Report Issue</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="tag"><span class="dot"></span> GEN AI POWERED · BUILT FOR BHARAT</div>
+    <h1 class="title">Governance made <span class="grad">simple, personal,<br> and instant.</span></h1>
+    <p class="lead">Smart Bharat is your intelligent civic companion — access government services, report public issues, track documents and complaints, all through one conversational AI, in your own language.</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" onclick="scrollToChat()">Talk to your AI Companion →</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Services</button>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><b>120+</b><span>Government services</span></div>
+      <div class="stat"><b>22</b><span>Indian languages</span></div>
+      <div class="stat"><b>24/7</b><span>AI assistance</span></div>
+    </div>
+  </div>
+
+  <div class="companion-card" id="companion">
+    <div class="companion-head">
+      <div class="pulse"></div>
+      <b>Smart Bharat Companion</b>
+      <small>ONLINE · गुजराती/हिंदी/EN</small>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="bubble bot">Namaste 🙏 How can I help you with government services today?</div>
+      <div class="bubble user">I need to renew my ration card</div>
+      <div class="bubble bot">Sure — I'll guide you. You'll need: Aadhaar card, address proof, and old ration card. Would you like me to open the application form or find your nearest e-Seva center?</div>
+      <div class="chip-row">
+        <div class="chip" onclick="quickChat('Open application form')">Open form</div>
+        <div class="chip" onclick="quickChat('Find nearest e-Seva center')">Find e-Seva center</div>
+        <div class="chip" onclick="quickChat('Track my complaint')">Track complaint</div>
+      </div>
+    </div>
+    <div class="chat-input">
+      <input id="chatInput" type="text" placeholder="Ask about any government service..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="send-btn" onclick="sendChat()">➤</button>
+    </div>
+  </div>
+</header>
+
+<section class="services" id="services">
+  <div class="section-head">
+    <div class="tag"><span class="dot"></span> CORE MODULES</div>
+    <h2>Every civic need, one companion.</h2>
+    <p>From complex scheme eligibility to filing a pothole complaint — the AI companion handles it conversationally.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="icon-box ib-1">🏛️</div>
+      <h3>Government Services</h3>
+      <p>Discover and apply for schemes, certificates, and licenses based on your eligibility — explained in plain language.</p>
+      <a href="javascript:void(0)" onclick="openModal('servicesModal')">Browse services →</a>
+    </div>
+    <div class="card">
+      <div class="icon-box ib-2">📋</div>
+      <h3>Issue Reporting</h3>
+      <p>Report civic issues — broken streetlights, water leaks, potholes — with photo evidence and live status tracking.</p>
+      <a href="javascript:void(0)" onclick="openModal('complaintModal')">Report an issue →</a>
+    </div>
+    <div class="card">
+      <div class="icon-box ib-3">📄</div>
+      <h3>Document Assistant</h3>
+      <p>Get a personalized checklist of documents required for any application, and where to get each one.</p>
+      <a href="javascript:void(0)" onclick="openModal('servicesModal')">Check documents →</a>
+    </div>
+    <div class="card">
+      <div class="icon-box ib-4">🌐</div>
+      <h3>Multilingual Support</h3>
+      <p>Interact in 22+ Indian languages by text or voice, designed for accessibility and digital inclusion.</p>
+      <a href="javascript:void(0)" onclick="document.getElementById('languageSelect').focus()">Change language →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- RECENT ACTIVITY ---------- -->
+<section class="activity-section" id="activity">
+  <div class="section-head" style="margin-bottom:20px;">
+    <div class="tag"><span class="dot"></span> CITIZEN DASHBOARD</div>
+    <h2>Recent Activity & Tracked Complaints</h2>
+    <p>Track the progress of your submitted complaints in real-time.</p>
+  </div>
+  <div class="activity-grid" id="activityList">
+    <div class="loading-spinner">No complaints reported in this session yet. File an issue to see it here!</div>
+  </div>
+</section>
+
+<section class="flow" id="flow">
+  <div class="section-head">
+    <div class="tag"><span class="dot"></span> HOW IT WORKS</div>
+    <h2>Ask. Understand. Act.</h2>
+    <p>A simple conversational loop that turns confusing bureaucracy into a guided journey.</p>
+  </div>
+  <div class="flow-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h4>Ask anything</h4>
+      <p>Type or speak your query in any Indian language.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h4>AI simplifies</h4>
+      <p>GenAI breaks down complex policy into plain steps.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h4>Guided action</h4>
+      <p>Get forms, checklists, or nearby centers instantly.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h4>Track progress</h4>
+      <p>Follow your complaint or application status live.</p>
+    </div>
+  </div>
+</section>
+
+<section class="impact" id="impact">
+  <div><b>1.2L+</b><span>Citizens assisted</span></div>
+  <div><b>68%</b><span>Faster resolution time</span></div>
+  <div><b>22</b><span>Languages supported</span></div>
+  <div><b>4.7★</b><span>Citizen satisfaction</span></div>
+</section>
+
+<footer>
+  <div>
+    <div class="brand"><div class="brand-mark">SB</div><div><span class="tri">SMART</span> <span class="har">BHA</span><span class="at">RAT</span></div></div>
+    <p>AI for citizens. Better governance. Stronger India. An initiative for transparent, accessible, and inclusive civic services.</p>
+  </div>
+  <div class="foot-links">
+    <div>
+      <h5>Platform</h5>
+      <a href="#services">Services</a>
+      <a href="#companion">AI Companion</a>
+      <a href="#flow">How it works</a>
+    </div>
+    <div>
+      <h5>Support</h5>
+      <a href="#">Help Center</a>
+      <a href="#">Accessibility</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </div>
+</footer>
+<div class="bottom-bar">© 2026 SMART BHARAT · AI-Powered Civic Companion · Built for Digital India</div>
+</div>
+
+<!-- Modals -->
+<div id="servicesModal" class="modal-overlay" onclick="handleOverlayClick(event, 'servicesModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Government Services Catalogue</h2>
+      <span class="modal-close" onclick="closeModal('servicesModal')">&times;</span>
+    </div>
+    <div class="modal-body" id="servicesModalBody">
+      <div class="loading-spinner">Loading services...</div>
+    </div>
+  </div>
+</div>
+
+<div id="complaintModal" class="modal-overlay" onclick="handleOverlayClick(event, 'complaintModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Report a Civic Issue</h2>
+      <span class="modal-close" onclick="closeModal('complaintModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <form id="complaintForm" onsubmit="submitComplaint(event)">
+        <div class="form-group">
+          <label for="complaintCategory">Issue Category</label>
+          <select id="complaintCategory" required>
+            <!-- Categories will be injected dynamically -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="complaintLocation">Location / Address</label>
+          <input type="text" id="complaintLocation" placeholder="e.g., Ward 4, Mahatma Gandhi Road, behind bus stand" required>
+        </div>
+        <div class="form-group">
+          <label for="complaintDesc">Describe the Issue</label>
+          <textarea id="complaintDesc" rows="4" placeholder="Describe the issue in detail..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="evidenceUpload">Upload Evidence (Optional)</label>
+          <div class="upload-area">
+            <span class="upload-icon">📷</span>
+            <span>Click to upload photo or drag & drop</span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Submit Complaint</button>
+      </form>
+      <div id="complaintSuccess" style="display:none; text-align:center; padding:20px;">
+        <div style="font-size:3rem; margin-bottom:10px;">✅</div>
+        <h3 style="color:var(--teal); margin-bottom:10px;">Complaint Filed Successfully!</h3>
+        <p>Your Complaint Reference ID is:</p>
+        <div class="tracking-id-badge" id="successComplaintId">SB-XXXXXX</div>
+        <p style="font-size:0.8rem; color:var(--grey-400); margin-top:10px;">Keep this ID to track your complaint status.</p>
+        <button class="btn btn-ghost" onclick="closeModal('complaintModal')" style="margin-top:20px;">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="trackingModal" class="modal-overlay" onclick="handleOverlayClick(event, 'trackingModal')">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Track Complaint Status</h2>
+      <span class="modal-close" onclick="closeModal('trackingModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="tracking-search">
+        <input type="text" id="trackInput" placeholder="Enter Complaint ID (e.g., e3a2d7f8)...">
+        <button class="btn btn-primary" onclick="trackComplaint()">Track</button>
+      </div>
+      <div id="trackingDetails" style="margin-top:25px; display:none;">
+        <div class="tracking-card" style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:12px; padding:20px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:15px; align-items:center;">
+            <span id="trackCategory" class="tag" style="margin-bottom:0;"></span>
+            <span id="trackId" style="font-family:var(--font-mono); color:var(--teal);"></span>
+          </div>
+          <p id="trackDesc" style="font-size:0.9rem; margin-bottom:15px; line-height:1.5; color:var(--white-90);"></p>
+          <p style="font-size:0.82rem; color:var(--grey-400); margin-bottom:20px;">Location: <span id="trackLocation" style="color:var(--white-90)"></span></p>
+          
+          <div class="timeline">
+            <div class="timeline-item" id="time-submitted">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h5>Submitted</h5>
+                <p id="time-submitted-date">Date here</p>
+              </div>
+            </div>
+            <div class="timeline-item" id="time-processing">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h5>In Progress</h5>
+                <p>Assigned to Municipal Officer</p>
+              </div>
+            </div>
+            <div class="timeline-item" id="time-resolved">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <h5>Resolved</h5>
+                <p>Issue resolved & closed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="trackingError" style="display:none; color:#ff4d4d; text-align:center; margin-top:20px;">
+        Could not find complaint with that ID. Please check and try again.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_HOST = window.location.hostname || "localhost";
+const API_BASE = `http://${API_HOST}:5000/api`;
+
+// Initialize session citizen ID
+let citizenId = localStorage.getItem('smartbharat_citizen_id');
+if (!citizenId) {
+  citizenId = 'citizen_' + Math.random().toString(36).substring(2, 10);
+  localStorage.setItem('smartbharat_citizen_id', citizenId);
+}
+
+let servicesList = [];
+let categoriesList = [];
+let currentLanguage = 'en';
+
+function scrollToChat(){
+  document.getElementById('companion').scrollIntoView({behavior:'smooth'});
+  document.getElementById('chatInput').focus();
+}
+
+function quickChat(text){
+  document.getElementById('chatInput').value = text;
+  sendChat();
+}
+
+async function sendChat(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const body = document.getElementById('chatBody');
+
+  const userBubble = document.createElement('div');
+  userBubble.className = 'bubble user';
+  userBubble.textContent = text;
+  body.appendChild(userBubble);
+  input.value = '';
+  body.scrollTop = body.scrollHeight;
+
+  const typing = document.createElement('div');
+  typing.className = 'bubble bot';
+  typing.textContent = 'Typing…';
+  body.appendChild(typing);
+  body.scrollTop = body.scrollHeight;
+
+  try{
+    const res = await fetch(`${API_BASE}/chat`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({message:text, citizen_id:citizenId, language:currentLanguage})
+    });
+    const data = await res.json();
+    typing.textContent = data.reply || "I couldn't reach the civic assistant service. Please try again.";
+  }catch(e){
+    typing.textContent = "Backend not running locally — start the Flask server (see README) to get live AI responses.";
+  }
+  body.scrollTop = body.scrollHeight;
+}
+
+// Modal management
+function openModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    if (servicesList.length === 0) {
+      fetchServices();
+    }
+  }
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    // Reset form states if it is the complaint modal
+    if (id === 'complaintModal') {
+      setTimeout(() => {
+        document.getElementById('complaintForm').style.display = 'block';
+        document.getElementById('complaintSuccess').style.display = 'none';
+        document.getElementById('complaintForm').reset();
+      }, 300);
+    }
+  }
+}
+
+function handleOverlayClick(e, id) {
+  if (e.target.id === id) {
+    closeModal(id);
+  }
+}
+
+// Fetch services and populate catalog/form dropdown
+async function fetchServices() {
+  try {
+    const res = await fetch(`${API_BASE}/services`);
+    const data = await res.json();
+    servicesList = data.services || [];
+    categoriesList = data.categories || [];
+    
+    // Populate Services Catalogue Modal
+    const servicesModalBody = document.getElementById('servicesModalBody');
+    if (servicesModalBody) {
+      if (servicesList.length === 0) {
+        servicesModalBody.innerHTML = '<p style="text-align:center; color:var(--grey-400);">No services found.</p>';
+      } else {
+        let html = '';
+        servicesList.forEach(s => {
+          const docs = s.documents.map(d => `<span class="doc-badge">${d}</span>`).join('');
+          html += `
+            <div class="service-item-detail">
+              <h4>${s.name}</h4>
+              <p style="color:var(--grey-400); margin-bottom:5px; font-size:0.8rem; font-family:var(--font-mono);">${s.department.toUpperCase()}</p>
+              <p>${s.description}</p>
+              <div class="service-meta">
+                <span>⏱️ Processing Time: ${s.estimated_time}</span>
+              </div>
+              <div style="margin-top:10px;">
+                <p style="font-size:0.8rem; font-weight:600; margin-bottom:5px;">Required Documents:</p>
+                ${docs}
+              </div>
+              <button class="btn btn-ghost" onclick="askAboutService('${s.name}')" style="font-size:0.75rem; padding:6px 12px; margin-top:12px;">Ask companion about this</button>
+            </div>
+          `;
+        });
+        servicesModalBody.innerHTML = html;
+      }
+    }
+
+    // Populate Category Dropdown
+    const complaintCategory = document.getElementById('complaintCategory');
+    if (complaintCategory) {
+      complaintCategory.innerHTML = '<option value="" disabled selected>Select category...</option>';
+      categoriesList.forEach(cat => {
+        complaintCategory.innerHTML += `<option value="${cat}">${cat}</option>`;
+      });
+    }
+  } catch (e) {
+    console.error("Error fetching services:", e);
+    const servicesModalBody = document.getElementById('servicesModalBody');
+    if (servicesModalBody) {
+      servicesModalBody.innerHTML = '<p style="text-align:center; color:#ff4d4d; padding:20px;">Failed to load services. Please ensure the backend is running.</p>';
+    }
+  }
+}
+
+function askAboutService(serviceName) {
+  closeModal('servicesModal');
+  scrollToChat();
+  quickChat(`Tell me about the documents required for ${serviceName}`);
+}
+
+function changeLanguage() {
+  currentLanguage = document.getElementById('languageSelect').value;
+  const chatInput = document.getElementById('chatInput');
+  if (currentLanguage === 'hi') {
+    chatInput.placeholder = "सरकारी सेवाओं के बारे में कुछ भी पूछें...";
+  } else if (currentLanguage === 'gu') {
+    chatInput.placeholder = "સરકારી સેવાઓ વિશે પૂછો...";
+  } else if (currentLanguage === 'ta') {
+    chatInput.placeholder = "அரசு சேவைகள் பற்றி கேளுங்கள்...";
+  } else {
+    chatInput.placeholder = "Ask about any government service...";
+  }
+}
+
+// Submit a civic complaint
+async function submitComplaint(e) {
+  e.preventDefault();
+  const category = document.getElementById('complaintCategory').value;
+  const location = document.getElementById('complaintLocation').value;
+  const description = document.getElementById('complaintDesc').value;
+
+  try {
+    const res = await fetch(`${API_BASE}/complaints`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        citizen_id: citizenId,
+        category: category,
+        location: location,
+        description: description
+      })
+    });
+    if (!res.ok) throw new Error("Failed to file complaint");
+    const data = await res.json();
+    
+    // Show success
+    document.getElementById('complaintForm').style.display = 'none';
+    const successId = document.getElementById('successComplaintId');
+    successId.textContent = data.id;
+    document.getElementById('complaintSuccess').style.display = 'block';
+    
+    // Reload recent activity
+    fetchComplaints();
+  } catch (err) {
+    alert("Error filing complaint: " + err.message);
+  }
+}
+
+// Fetch session complaints for dashboard
+async function fetchComplaints() {
+  const list = document.getElementById('activityList');
+  if (!list) return;
+  try {
+    const res = await fetch(`${API_BASE}/complaints?citizen_id=${citizenId}`);
+    const data = await res.json();
+    const complaints = data.complaints || [];
+    
+    if (complaints.length === 0) {
+      list.innerHTML = '<div class="loading-spinner">No complaints reported in this session yet. File an issue to see it here!</div>';
+      return;
+    }
+
+    let html = '';
+    complaints.forEach(c => {
+      const date = new Date(c.created_at).toLocaleDateString('en-IN', {
+        day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+      const statusClass = c.status.toLowerCase();
+      html += `
+        <div class="activity-card">
+          <div class="activity-info">
+            <h4>${c.category}</h4>
+            <p style="margin-bottom:5px;">ID: <span style="font-family:var(--font-mono); color:var(--teal); font-weight:bold;">${c.id}</span></p>
+            <p style="font-size:0.85rem; color:var(--white-90); margin-bottom:5px; line-height:1.4;">${c.description}</p>
+            <p style="font-size:0.75rem; color:var(--grey-400);">📍 ${c.location || 'N/A'} · Filed on ${date}</p>
+          </div>
+          <div class="activity-status">
+            <span class="status-badge ${statusClass}">${c.status}</span>
+            <button class="btn btn-ghost" onclick="trackFromActivity('${c.id}')" style="display:block; font-size:0.7rem; padding:6px 12px; margin-top:8px; margin-left:auto;">Track Status</button>
+          </div>
+        </div>
+      `;
+    });
+    list.innerHTML = html;
+  } catch (err) {
+    console.error("Error loading complaints:", err);
+  }
+}
+
+function trackFromActivity(id) {
+  openModal('trackingModal');
+  document.getElementById('trackInput').value = id;
+  trackComplaint();
+}
+
+// Track complaint status details
+async function trackComplaint() {
+  const id = document.getElementById('trackInput').value.trim();
+  const details = document.getElementById('trackingDetails');
+  const errBlock = document.getElementById('trackingError');
+  
+  if (!id) return;
+  
+  try {
+    const res = await fetch(`${API_BASE}/complaints/${id}`);
+    if (!res.ok) throw new Error("Not found");
+    const c = await res.json();
+    
+    errBlock.style.display = 'none';
+    
+    document.getElementById('trackCategory').textContent = c.category;
+    document.getElementById('trackId').textContent = `ID: ${c.id}`;
+    document.getElementById('trackDesc').textContent = c.description;
+    document.getElementById('trackLocation').textContent = c.location || 'N/A';
+    
+    const date = new Date(c.created_at).toLocaleDateString('en-IN', {
+      day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+    document.getElementById('time-submitted-date').textContent = date;
+    
+    // Reset timelines
+    document.getElementById('time-submitted').classList.add('active');
+    document.getElementById('time-processing').classList.remove('active');
+    document.getElementById('time-resolved').classList.remove('active');
+    
+    if (c.status.toLowerCase() === 'processing' || c.status.toLowerCase() === 'in progress') {
+      document.getElementById('time-processing').classList.add('active');
+    } else if (c.status.toLowerCase() === 'resolved' || c.status.toLowerCase() === 'submitted') {
+      // In Flask backend it defaults to submitted. If citizen wants mock demo status transitions:
+      // Let's activate processing if it's not resolved
+      if (c.status.toLowerCase() === 'resolved') {
+        document.getElementById('time-processing').classList.add('active');
+        document.getElementById('time-resolved').classList.add('active');
+      }
+    }
+    
+    details.style.display = 'block';
+  } catch (err) {
+    details.style.display = 'none';
+    errBlock.style.display = 'block';
+  }
+}
+
+function openAuth(mode){
+  alert(mode === 'login' ? 'Login feature coming soon! You can use the companion and report issues without logging in.' : 'Sign-up feature coming soon! You can use the companion and report issues without logging in.');
+}
+
+// Initialise on load
+document.addEventListener('DOMContentLoaded', () => {
+  fetchServices();
+  fetchComplaints();
+});
+</script>
+</body>
+</html>
